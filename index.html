@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Skycast — Weather</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Fundal animat -->
+  <div class="bg-orbs">
+    <div class="orb orb-1"></div>
+    <div class="orb orb-2"></div>
+    <div class="orb orb-3"></div>
+  </div>
+
+  <div class="container">
+
+    <!-- HEADER -->
+    <header class="header">
+      <div class="logo">SKYCAST</div>
+      <div class="tagline">weather for humans</div>
+    </header>
+
+    <!-- SEARCH -->
+    <div class="search-wrapper">
+      <div class="search-box">
+        <span class="search-icon">◎</span>
+        <input type="text" id="cityInput" placeholder="caută un oraș..." autocomplete="off" />
+        <button id="searchBtn">→</button>
+      </div>
+      <!-- AUTOCOMPLETE DROPDOWN -->
+      <div class="suggestions-box hidden" id="suggestionsBox"></div>
+    </div>
+
+    <!-- EROARE -->
+    <div class="error-box hidden" id="errorBox"></div>
+
+    <!-- EMPTY STATE -->
+    <div class="empty-state" id="emptyState">
+      <div class="empty-icon">◌</div>
+      <p>introdu un oraș pentru a vedea vremea</p>
+    </div>
+
+    <!-- LOADING -->
+    <div class="loading hidden" id="loadingBox">
+      <div class="loading-dots">
+        <span></span><span></span><span></span>
+      </div>
+    </div>
+
+    <!-- REZULTAT -->
+    <div class="hidden" id="weatherSection">
+
+      <!-- CARD PRINCIPAL -->
+      <div class="main-card">
+        <div class="card-top">
+          <div class="location-info">
+            <div class="city-name" id="cityName"></div>
+            <div class="country-name" id="countryLabel"></div>
+          </div>
+          <div class="big-emoji" id="weatherEmoji"></div>
+        </div>
+
+        <div class="temp-display">
+          <span class="temp-number" id="tempValue"></span>
+          <span class="temp-deg">°C</span>
+        </div>
+
+        <div class="weather-desc" id="weatherDesc"></div>
+
+        <div class="divider"></div>
+
+        <div class="stats-row">
+          <div class="stat-item">
+            <div class="stat-icon">💧</div>
+            <div class="stat-data">
+              <div class="stat-val" id="humidity"></div>
+              <div class="stat-lbl">umiditate</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">💨</div>
+            <div class="stat-data">
+              <div class="stat-val" id="wind"></div>
+              <div class="stat-lbl">vânt</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">🌡️</div>
+            <div class="stat-data">
+              <div class="stat-val" id="feelsLike"></div>
+              <div class="stat-lbl">simte ca</div>
+            </div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-icon">👁️</div>
+            <div class="stat-data">
+              <div class="stat-val" id="visibility"></div>
+              <div class="stat-lbl">vizibilitate</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- PROGNOZA -->
+      <div class="forecast-label">prognoza 5 zile</div>
+      <div class="forecast-grid" id="forecastRow"></div>
+
+    </div>
+
+  </div>
+
+  <script src="config.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
